@@ -219,14 +219,15 @@ class BaseModel(ABC):
         # Extracting the post-period data from self.data['y']
         # post_data = self.data[self.target_col].values
 
+        point_effects = self.post_data[self.target_col].values - forecast
+
         self.inferences = {
             "predicted_mean": forecast,
             "ci_lower": forecast - zscore * np.std(forecast),  # Example calculation
             "ci_upper": forecast + zscore * np.std(forecast),
-            "point_effects": forecast
-            - self.post_data[self.target_col].values,  # Adjusted to match lengths
+            "point_effects": point_effects,  # Adjusted to match lengths
             "cumulative_effects": np.cumsum(
-                forecast - self.post_data[self.target_col].values
+                point_effects
             ),  # Adjusted to match lengths
         }
 
